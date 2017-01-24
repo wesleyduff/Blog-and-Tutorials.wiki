@@ -6,7 +6,7 @@ Strict mode was introduced in ECMAScript 5 to clean up the language. It is switc
 'use strict';
 ```
 
-Strict mode introduces three kinds of breaking changes:  
+###Breaking changes:  
 + with statement is forbidden. The "with" statement lets users add arbitrary objects to the chain of variable scopes, which slows down execution and makes it tricky to figure out what a variable refers to.
 + Deleting a variable is forbidden.
 + Functions can only be declared at the top level of a scope.
@@ -20,3 +20,8 @@ Strict mode introduces three kinds of breaking changes:
   + public
   + static
   + yield
+
+###More Errors
++ Assigning to an undeclared variable causes a **ReferenceError**. 
+  + In **non-strict mode** the variable becomes a global variable.
+
