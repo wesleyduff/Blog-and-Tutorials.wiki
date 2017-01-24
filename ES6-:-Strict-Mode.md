@@ -24,6 +24,13 @@ Strict mode was introduced in ECMAScript 5 to clean up the language. It is switc
 ###More Errors
 + Assigning to an undeclared variable causes a **ReferenceError**. 
   + In **non-strict mode** the variable becomes a global variable.
+```javascript
+'use strict';
+mystring = "test";
+
+//Uncaught ReferenceError: mystring is not defined
+```
+[codepen](http://codepen.io/anon/pen/mRMrVw)
 + Changing read-only properties cause a **TypeError**. In non-strict mode, it has no effects.
 ```javascript
 'use strict';
