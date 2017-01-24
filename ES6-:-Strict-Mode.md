@@ -11,12 +11,12 @@ Strict mode introduces three kinds of breaking changes:
 + Deleting a variable is forbidden.
 + Functions can only be declared at the top level of a scope.
 + More keywords are reserved : 
-++ implements
-++ interface
-++ let
-++ package
-++ private
-++ protected
-++ public
-++ static
-++ yield
+  + implements
+  + interface
+  + let
+  + package
+  + private
+  + protected
+  + public
+  + static
+  + yield
