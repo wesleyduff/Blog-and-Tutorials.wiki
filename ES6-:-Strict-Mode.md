@@ -1,10 +1,20 @@
 #Strict Mode
 ----
-Strict mode was introduced in ECMAScript 5 to clean up the language. It is switched on by adding by putting the following line first in a file or in a function
+Strict mode was introduced in ECMAScript 5 to clean up the language.
+Make sure to feature-test for strict mode if you want to use it.
+It is switched on by adding by putting the following line first in a file or in a function
 
 ```javascript
 'use strict';
 ```
+
+##Facts 
++ Intentionally changes semantics for normal code.
++ Browsers not supporting strict mode will run strict mode code with different behavior from browsers that do support strict mode.
++ Eliminates some JavaScript silent errors by changing them to throw errors.
++ Fixes mistakes that make it difficult for JavaScript engines to perform optimizations.
++ Can sometimes be made to run faster than identical code that's not strict mode.
++ Prohibits some syntax likely to be defined in future versions of ECMAScript.
 
 ###Breaking changes:  
 + with statement is forbidden. The "with" statement lets users add arbitrary objects to the chain of variable scopes, which slows down execution and makes it tricky to figure out what a variable refers to.
