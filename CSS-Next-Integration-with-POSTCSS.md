@@ -30,3 +30,13 @@ module.exports = {
     ]
 }
 ```
+
+### Explaination
+
+**postcss-import** : path, this is the path where you imports live. When you use @import in your css, this is where POSTCSS is going to look for those imports. I put mine inside a folder called __public/css__ under the __src__ folder
+
+**postcss-url** : url paths in your css
+
+**postcss-cssnext** : This is used to use css4 in your code. Think of this like babel to JavaScript.
+
+**cssnano** : Minify you css
