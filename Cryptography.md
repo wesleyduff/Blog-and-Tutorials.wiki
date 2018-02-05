@@ -84,7 +84,10 @@ Decrypting is much in the same way. As seen below.
 
 
 
-======== EXMAPLE : 
+=========
+=======
+EXMAPLE
+
 var stringToEncrypt = "{\"UserData\":{\"User\":{\"FirstName\":\"John \",\"LastName\":\"Doe\",\"Gender\":\"M\",\"BirthDate\":\"1949-03-16T00:00:00\",\"Id\":\"xxxx-xxx-xxx-xxxx-00001\",\"TimestampType\":\"Updated\",\"TimestampDate\":\"2017-01-11T13:59:00.2139325Z\"}}}";
 
 
