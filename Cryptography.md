@@ -30,5 +30,72 @@ You can see the 0-63 character mapping table on https://en.wikipedia.org/wiki/Ba
 Base64 does not mean your content is secure! Keep that in mind. In order to keep your content secure, you must encrypt your content with a cipher.
 
 ## What is OpenSSL Ciphers
+There are my OpenSSL Cipher Suite names. They all do something a little different. The only one I am going to talk about is the *TripleDes* : *
+
+You can list out all the OpenSSL Ciphers by typing `openssl list-cipher-commands` in your terminal.
 
 ### How to use the OpenSSL Cipher TripleDes
+To encrypt a file called myfile.txt using Triple DES in CBC mode, run:
+
+`openssl enc -des-ede3-cbc -salt -in myfile.txt -out myfile.enc`
+
+This will prompt you for a password, then create the encrypted file myfile.enc (Again: use a strong password and don't forget it, as you'll need it for the decryption stage!). 
+
+#### Node JS
+In node we can use the built in **crypto** module.
+
+`var crypto = require('crypto');`
+
+Then you will need a *key* and an *IV*. 
+
+`var key = new Buffer('<your key>', 'base64');`
+
+`var IV = new Buffer('<your iv>', 'base64');`
+
+We use "base64" for our encoding.
+
+Next we need to create our cipher.
+
+`var cipher = crypto.createCipheriv('DES-EDE3-CBC`, key, iv);`
+
+You can see here that we use Triple DES in CBC mode.
+> Cipher block chaining (CBC) is a mode of operation for a block cipher (one in which a sequence of bits are encrypted as a single unit or block with a cipher key applied to the entire block). Cipher block chaining uses what is known as an initialization vector (IV) of a certain length. - http://searchsecurity.techtarget.com/definition/cipher-block-chaining
+
+The next part is where the magic happens. This is where we add our string to be encoded.
+`crypto.createCipheriv(algorithm, key, iv[, options])`
+
+`var result = cipher.update(baseString, 'utf8', 'base64');`
+
+You do NOT want to stop there. If you return your result now, the last byte will be removed from your base64 string and your string you encoded will not comeback whole.
+
+Next you want to finalize your cipher.
+
+`result += cipher.final(encoding);`
+
+Decrypting is much in the same way. As seen below. 
+
+`var decipher = crypto.createDecipheriv('DES-EDE3-CBC', key, IV);`
+
+`var result = decipher.update(encryptedString, 'base64').toString();`
+
+`result += decipher.final();`
+
+var stringToEncrypt = "{\"UserData\":{\"User\":{\"FirstName\":\"John \",\"LastName\":\"Doe\",\"Gender\":\"M\",\"BirthDate\":\"1949-03-16T00:00:00\",\"Id\":\"xxxx-xxx-xxx-xxxx-00001\",\"TimestampType\":\"Updated\",\"TimestampDate\":\"2017-01-11T13:59:00.2139325Z\"}}}";
+
+
+=========
+=======
+
+---- testing encrypt
+2iEgtogcN5GuRxZ762lz7Bx4zGGKelq//I5CL0mv9ojU0Avbeprsr7+bhbWYlwfLiVorE8SNs7MnPKYoX2rN68tDrJTP09iZ3+BgZiHFG9Nf+lIKsruo+TYo30u+oVfYeKodgB8EO1KwMp94n8uwfDk8KvI7SH9Ki07ONn5gcsTRpNXB7cahmQw6YNTAwr6i/+cGwt0TlFhtLCcHZ4IUKJkQCzIUgA20ssPx83xfNUPHnLBYKKc/stD55GAGvIUpdWkhZEAceJDtqgDYDVu7FuU9QnIjLp8/
+
+=========
+=======
+
+---- testing decrypt
+{"UserData":{"User":{"FirstName":"John ","LastName":"Doe","Gender":"M","BirthDate":"1949-03-16T00:00:00","Id":"xxxx-xxx-xxx-xxxx-00001","TimestampType":"Updated","TimestampDate":"2017-01-11T13:59:00.2139325Z"}}}
+
+=========
+=======
+
+
