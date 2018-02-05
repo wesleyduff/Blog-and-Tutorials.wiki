@@ -20,7 +20,14 @@ Encoding Unicode was a struggle at first till *UTF-8* was invented. *UTF-8* was 
 Long story short UTF-8 means, now we have an encoding to use where we can transfer strings across the internet in pretty much any language.
 
 ## What is Base64
+> Base64 is a group of similar binary-to-text encoding schemes that represent binary data in an ASCII string format by translating it into a radix-64 representation. The term Base64 originates from a specific MIME content transfer encoding.
+Each base64 digit represents exactly 6 bits of data. Three 8-bit bytes (i.e., a total of 24 bits) can therefore be represented by four 6-bit base64 encodings. https://en.wikipedia.org/wiki/Base64
 
+Base64 was used on early dialup systems to be guaranteed the characters were the characters that were expected. This was before the Unicode system was put in place. 
+
+You can see the 0-63 character mapping table on https://en.wikipedia.org/wiki/Base64 and view the Base64 Table. 
+
+Base64 does not mean your content is secure! Keep that in mind. In order to keep your content secure, you must encrypt your content with a cipher.
 
 ## What is OpenSSL Ciphers
 
