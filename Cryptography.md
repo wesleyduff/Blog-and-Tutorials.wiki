@@ -48,6 +48,8 @@ In node we can use the built in **crypto** module.
 
 Then you will need a *key* and an *IV*. 
 
+https://nodejs.org/api/buffer.html#buffer_new_buffer_string_encoding
+
 `var key = new Buffer('<your key>', 'base64');`
 
 `var IV = new Buffer('<your iv>', 'base64');`
