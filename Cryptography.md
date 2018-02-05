@@ -15,9 +15,9 @@ Before we can define UTF-8, we need to look to the past. The computer was first 
 This leads us to *Unicode*. Unicode was a brave effort to create a single character set that included every reasonable writing system on the planet and some make-believe ones like Klingon, too.
 Each character can be set with a magic number with a preceding *U+*. The U+ means “Unicode” and the numbers are hexadecimal, which are the magic numbers called *code points*. There is no real limit on the number of letters that Unicode can define and in fact they have gone beyond 65,536 characters.
 
-Encoding Unicode was a struggle at first till *UTF-8* was invented. *UTF-8* was another system for storing your string of Unicode code points, those magic U+ numbers, in memory using 8 bit bytes. In UTF-8, every code point from 0-127 is stored in a single byte. Only code points 128 and above are stored using 2, 3, in fact, up to 6 bytes. 
+Encoding Unicode was a struggle at first till *UTF-8* was invented. *UTF-8* was another system for storing your string of Unicode code points, those magic U+ numbers, in memory using 8 bit bytes. In UTF-8, every code point from 0-127 is stored in a single byte. Only code points 128 and above are stored using 2, 3, and evne up to 6 bytes. 
 
-Long story short UTF-8 means, now we have an encoding to use where we can transfer strings across the internet in pretty much any language.
+Long story short now we have an encoding to use where we can transfer strings across the internet in pretty much any language.
 
 ## What is Base64
 > Base64 is a group of similar binary-to-text encoding schemes that represent binary data in an ASCII string format by translating it into a radix-64 representation. The term Base64 originates from a specific MIME content transfer encoding.
