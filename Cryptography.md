@@ -6,12 +6,12 @@ Encrypting sensitive data in your database.
 - Base64
 - OpenSSL Cipher (TripleDes)
 
-##What is a Byte?
+## What is a Byte?
 
-##What is UTF-8
+## What is UTF-8
 
-##What is Base64
+## What is Base64
 
-##What is OpenSSL Ciphers
+## What is OpenSSL Ciphers
 
 ### How to use the OpenSSL Cipher TripleDes
