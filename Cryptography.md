@@ -30,7 +30,7 @@ You can see the 0-63 character mapping table on https://en.wikipedia.org/wiki/Ba
 Base64 does not mean your content is secure! Keep that in mind. In order to keep your content secure, you must encrypt your content with a cipher.
 
 ## What is OpenSSL Ciphers
-There are my OpenSSL Cipher Suite names. They all do something a little different. The only one I am going to talk about is the *TripleDes* : *
+There are my OpenSSL Cipher Suite names. They all do something a little different. Ciphers are used to encrypt your content with a set algorithm. The only one I am going to talk about is the *TripleDes* : *
 
 You can list out all the OpenSSL Ciphers by typing `openssl list-cipher-commands` in your terminal.
 
